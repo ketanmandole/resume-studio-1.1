@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="teal" data-template="modern">
+  <main class="app-shell">
+    <aside class="editor-panel" aria-label="Resume editor">
+      <div class="studio-header">
+        <div>
+          <p class="eyebrow">Resume Studio</p>
+          <h1>Build a standout resume</h1>
+        </div>
+        <div class="score-card" aria-live="polite">
+          <span id="scoreValue">0%</span>
+          <small>Ready</small>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="primary-action" id="downloadBtn" type="button">Save PDF</button>
+        <button class="ghost-action" id="sampleBtn" type="button">Sample</button>
+        <button class="ghost-action danger" id="clearBtn" type="button">Clear</button>
+      </div>
+
+      <section class="control-dock" aria-label="Design controls">
+        <div>
+          <span class="control-label">Theme</span>
+          <div class="swatch-row" id="themeControls">
+            <button class="swatch active" type="button" data-theme="teal" style="--swatch: #0f766e" aria-label="Teal theme"></button>
+            <button class="swatch" type="button" data-theme="blue" style="--swatch: #2563eb" aria-label="Blue theme"></button>
+            <button class="swatch" type="button" data-theme="rose" style="--swatch: #be123c" aria-label="Rose theme"></button>
+            <button class="swatch" type="button" data-theme="gold" style="--swatch: #b45309" aria-label="Gold theme"></button>
+          </div>
+        </div>
+        <div>
+          <span class="control-label">Template</span>
+          <div class="segment-row" id="templateControls">
+            <button class="segment active" type="button" data-template="modern">Modern</button>
+            <button class="segment" type="button" data-template="executive">Executive</button>
+            <button class="segment" type="button" data-template="compact">Compact</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="resumeForm">
+        <fieldset>
+          <legend>Profile</legend>
+          <div class="field-grid">
+            <label>Full name<input type="text" data-field="name" placeholder="Your name"></label>
+            <label>Job title<input type="text" data-field="title" placeholder="Role or headline"></label>
+          </div>
+          <label>Professional summary<textarea data-field="summary" rows="4" placeholder="Short, confident career summary"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact</legend>
+          <div class="field-grid">
+            <label>Email<input type="email" data-field="email" placeholder="you@example.com"></label>
+            <label>Phone<input type="tel" data-field="phone" placeholder="+91 00000 00000"></label>
+            <label>Location<input type="text" data-field="location" placeholder="City, Country"></label>
+            <label>Portfolio<input type="text" data-field="website" placeholder="website.com"></label>
+            <label>LinkedIn<input type="text" data-field="linkedin" placeholder="linkedin.com/in/you"></label>
+            <label>GitHub<input type="text" data-field="github" placeholder="github.com/you"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Experience</legend>
+          <label>Work experience<textarea data-field="experience" rows="7" placeholder="Role | Company, dates | Impact, numbers, tools"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Projects</legend>
+          <label>Projects<textarea data-field="projects" rows="5" placeholder="Project name | Tech stack | What you built and improved"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Education</legend>
+          <label>Education<textarea data-field="education" rows="4" placeholder="Degree | Institute, year | Highlights"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Skills & Extras</legend>
+          <label>Skills<input type="text" data-field="skills" placeholder="HTML, CSS, JavaScript"></label>
+          <div class="field-grid">
+            <label>Certifications<input type="text" data-field="certifications" placeholder="AWS, Google UX"></label>
+            <label>Languages<input type="text" data-field="languages" placeholder="English, Hindi"></label>
+          </div>
+          <label>Achievements<textarea data-field="achievements" rows="4" placeholder="Award | Context | Result"></textarea></label>
+        </fieldset>
+      </form>
+      <section class="analyzer-card" aria-label="Resume analyzer">
+        <div class="analyzer-head">
+          <div>
+            <p class="eyebrow">Resume Analyzer</p>
+            <h2>PDF / DOC Resume Analyzer</h2>
+          </div>
+          <div class="analyzer-score" aria-live="polite">
+            <span id="analysisScore">--</span>
+            <small>Score</small>
+          </div>
+        </div>
+        <label>
+          Upload resume file
+          <input class="file-input" id="resumeFileInput" type="file" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+        </label>
+        <p class="upload-status" id="uploadStatus">Upload PDF, DOCX, DOC, TXT, or resume images. Images are scanned with OCR, then scored automatically.</p>
+        <label>
+          Paste resume text
+          <textarea id="analysisInput" rows="7" placeholder="Paste any resume here, upload a file, or use the current resume from the builder."></textarea>
+        </label>
+        <div class="analyzer-actions">
+          <button class="primary-action" id="analyzeBtn" type="button">Analyze Resume</button>
+          <button class="ghost-action" id="readFileBtn" type="button">Analyze Uploaded File</button>
+          <button class="ghost-action" id="useCurrentBtn" type="button">Use Current</button>
+          <button class="ghost-action" id="copyReportBtn" type="button">Copy Report</button>
+        </div>
+        <div class="analysis-results" id="analysisResults">
+          <p class="empty-analysis">Paste a resume and click Analyze to see strengths, gaps, and what to improve next.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section class="preview-panel" aria-label="Resume preview">
+      <div class="preview-toolbar">
+        <span>Live Preview</span>
+        <div class="meter"><span id="scoreBar"></span></div>
+      </div>
+
+      <article class="resume-page" id="resumePreview">
+        <header class="resume-header">
+          <div class="identity-block">
+            <div class="avatar" id="previewAvatar">AS</div>
+            <div>
+              <h2 id="previewName">Aarav Sharma</h2>
+              <p id="previewTitle">Frontend Developer</p>
+            </div>
+          </div>
+          <ul class="contact-list" id="contactList"></ul>
+        </header>
+
+        <section class="resume-section"><h3>Summary</h3><p id="previewSummary"></p></section>
+        <section class="resume-section"><h3>Experience</h3><div id="previewExperience" class="timeline"></div></section>
+        <section class="resume-section"><h3>Projects</h3><div id="previewProjects" class="timeline"></div></section>
+        <section class="resume-section"><h3>Education</h3><div id="previewEducation" class="timeline"></div></section>
+        <section class="resume-section"><h3>Skills</h3><div id="previewSkills" class="skill-list"></div></section>
+        <section class="resume-section extras-grid">
+          <div><h3>Certifications</h3><div id="previewCertifications" class="mini-list"></div></div>
+          <div><h3>Languages</h3><div id="previewLanguages" class="mini-list"></div></div>
+        </section>
+        <section class="resume-section"><h3>Achievements</h3><div id="previewAchievements" class="timeline"></div></section>
+      </article>
+    </section>
+  </main>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="vendor/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="download.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
